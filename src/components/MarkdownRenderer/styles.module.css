@@ -1,0 +1,65 @@
+:global(pre[class*="language-"] > code) {
+  white-space: normal !important; /* убирает “пустые строки” из #text */
+}
+
+:global(.diff-line) {
+  white-space: pre;              /* сохраняем пробелы внутри строки */
+  display: block;
+  height: 20px;
+  line-height: 20px;
+  margin: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+:global(pre[data-line] .line-highlight::after) {
+  content: none !important;
+  display: none !important;
+}
+
+:global(pre[data-line] .line-highlight::before) {
+  content: none !important;
+  display: none !important;
+}
+
+:global(pre[data-line] .line-highlight) {
+  height: 20px;
+  line-height: 20px;
+}
+
+:global(.diff-line) {
+  display: block;
+  height: 18px;
+  line-height: 18px;
+  margin: 0;
+  padding: 0 12px;
+  white-space: pre;
+  box-sizing: border-box;
+}
+
+/* подсветка конкретных строк */
+:global(.hl-line) {
+  background: rgba(0, 0, 0, 0.05); /* подстрой */
+}
+
+
+/*!*.MarkdownRenderer {*!*/
+/*!*  line-height: 1 !important;*!*/
+/*!*}*!*/
+
+/*!*.MarkdownRenderer * {*!*/
+/*!*  line-height: 1 !important;*!*/
+/*!*}*!*/
+
+/*:global(.diff-line) {*/
+/*  display: block;*/
+/*  padding: 0 0.5em;*/
+/*}*/
+
+:global(.diff-add) {
+  background: rgba(46, 160, 67, 0.15);
+}
+
+:global(.diff-remove) {
+  background: rgba(248, 81, 73, 0.15);
+}

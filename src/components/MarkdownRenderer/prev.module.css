@@ -1,0 +1,123 @@
+/* базовый контейнер */
+:global(pre[class*="language-"]) {
+  padding: 0;
+  margin: 0;
+}
+
+/* <code> — без своего line-height */
+:global(pre > code) {
+  display: block;
+  padding: 0;
+  margin: 0;
+  line-height: 18px;
+  font-size: 14px; /* или твой */
+}
+
+/* каждая строка кода */
+:global(.diff-line),
+:global(.code-line) {
+  display: block;
+  height: 18px;
+  line-height: 18px;
+  margin: 0;
+  padding: 0 12px; /* горизонтальные отступы */
+  box-sizing: border-box;
+}
+
+/* line-highlight overlay */
+:global(.line-highlight) {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 18px !important;
+  line-height: 18px !important;
+}
+
+/* diff-подсветка */
+:global(.diff-add),
+:global(.diff-remove) {
+  height: 18px;
+  line-height: 18px;
+}
+
+/* убираем любые margin у Prism-токенов */
+:global(.token) {
+  margin: 0;
+  padding: 0;
+}
+
+/* 1) Контейнер для оверлеев */
+:global(pre[class*="language-"]) {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2) Нормальные размеры текста */
+:global(pre > code[class*="language-"]) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 18px;
+}
+
+/* 3) ВАЖНО: line-highlight должен быть оверлеем, а не занимать место */
+:global(pre[class*="language-"] .line-highlight) {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+
+  /* высота ровно строки */
+  height: 18px !important;
+  line-height: 18px !important;
+
+  /* убрать влияние на layout */
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none;
+}
+
+/* 4) Твои строки (если ты оборачиваешь их в diff-line) */
+:global(.diff-line) {
+  display: block;
+  height: 18px;
+  line-height: 18px;
+  margin: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+:global(pre[class*="language-"] > code) {
+  white-space: normal !important; /* убирает “пустые строки” из #text */
+}
+
+:global(.diff-line) {
+  white-space: pre;              /* сохраняем пробелы внутри строки */
+  display: block;
+  height: 18px;
+  line-height: 18px;
+  margin: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+/*!*.MarkdownRenderer {*!*/
+/*!*  line-height: 1 !important;*!*/
+/*!*}*!*/
+
+/*!*.MarkdownRenderer * {*!*/
+/*!*  line-height: 1 !important;*!*/
+/*!*}*!*/
+
+/*:global(.diff-line) {*/
+/*  display: block;*/
+/*  padding: 0 0.5em;*/
+/*}*/
+
+:global(.diff-add) {
+  background: rgba(46, 160, 67, 0.15);
+}
+
+:global(.diff-remove) {
+  background: rgba(248, 81, 73, 0.15);
+}
