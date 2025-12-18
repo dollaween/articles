@@ -1,12 +1,12 @@
 import { ArticleWrapper, MarkdownRenderer } from '@/src/components';
+import { getMarkdown } from '@/src/lib/getMarkdown';
 
 export default async function Home() {
-  const res = await fetch(`http://localhost:3000/articles/net-requests.md`);
-  const md = await res.text();
+  const text = getMarkdown('net-requests');
 
   return (
     <ArticleWrapper>
-      <MarkdownRenderer text={md} />
+      <MarkdownRenderer text={text} />
     </ArticleWrapper>
   );
 }
